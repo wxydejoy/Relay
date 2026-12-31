@@ -1,0 +1,5 @@
+#include <windows.h>
+CREATEPROCESS_MANIFEST_RESOURCE_ID RT_MANIFEST "app.manifest"
+
+// 应用程序图标：资源管理器、任务栏、快捷方式都取这里的第一个图标
+IDI_APP_ICON ICON "relay.ico"

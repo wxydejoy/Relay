@@ -1,0 +1,4 @@
+#include <windows.h>
+
+// 单文件版 exe 由 RelayLauncher 拼接生成，图标必须由启动器自身携带
+IDI_APP_ICON ICON "relay.ico"
