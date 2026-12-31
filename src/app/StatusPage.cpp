@@ -11,12 +11,12 @@
 #endif
 
 #include "StatusPage.h"
-#include "AdminUtils.h"
-#include "AudioManager.h"
-#include "AudioSwitchController.h"
-#include "K20Reporter.h"
-#include "NetworkAdapterController.h"
-#include "SettingsManager.h"
+#include "network/AdminUtils.h"
+#include "audio/AudioManager.h"
+#include "audio/AudioSwitchController.h"
+#include "k20/K20Reporter.h"
+#include "network/NetworkAdapterController.h"
+#include "core/SettingsManager.h"
 
 #include <QDesktopServices>
 #include <QDir>

@@ -85,24 +85,25 @@ cmake -S . -B build && cmake --build build --config Release
 
 ## 项目结构
 
-| 文件 | 说明 |
-| --- | --- |
-| `main.cpp` | 入口：单实例（`QLocalServer`）、日志落盘、QSS 加载、提权重启切换 |
-| `MainWindow.*` | 主窗口与 5 个页签、进程选择器绑定、状态汇总 |
-| `VirtualMicPage.*` / `VirtualMicEngine.*` | 虚拟麦克风页面与采集/渲染线程（adb + WASAPI） |
-| `AudioManager.*` / `AudioSwitchController.*` | 默认输出设备枚举、切换与恢复逻辑 |
-| `ProcessMonitor.*` / `ProcessSelectorCard.*` | 进程轮询监控、预设/自定义进程多选卡片 |
-| `NetworkAdapterController.*` / `AdminUtils.*` | 网卡状态读写、WiFi 就绪确认、安全闸门、崩溃恢复、UAC 提权 |
-| `K20Reporter.*` | CPU/内存/GPU 采样与主备渠道上报 |
-| `StatusPage.*` | 状态页（运行状态 / 主机负载 / 程序信息） |
-| `SettingsManager.*` | 配置持久化（含旧名 `ValorantAudioSwitcher` 配置迁移、开机自启） |
-| `ShortcutManager.*` / `TrayIcon.*` | 全局热键、托盘菜单与状态显示 |
-| `SingleExeLauncher.cpp` | 单文件版启动器：自解压内嵌包并拉起 Relay |
-| `ui/style.qss`、`ui/relay.png`、`relay.ico` | 界面样式与图标资源 |
-| `app.manifest`、`app.rc`、`launcher.rc`、`resources.qrc` | Windows 清单、版本资源、Qt 资源 |
-| `scripts/` | build / package / package-single 与虚拟声卡清理脚本 |
-| `tests/` | 开发自测 |
-| `docs/screenshots/` | README 界面截图 |
+```text
+src/
+├─ main.cpp                 # 入口：单实例、日志、QSS、提权切换
+├─ app/                     # 主窗口与页面：MainWindow / StatusPage / TrayIcon / ProcessSelectorCard
+├─ audio/                   # AudioManager / AudioSwitchController
+├─ core/                    # SettingsManager / ProcessMonitor / ShortcutManager
+├─ k20/                     # K20Reporter（采样 + 主备渠道上报）
+├─ mic/                     # VirtualMicEngine / VirtualMicPage（adb + WASAPI）
+├─ network/                 # NetworkAdapterController / AdminUtils
+├─ launcher/                # SingleExeLauncher.cpp
+└─ resources/               # app.rc / launcher.rc / app.manifest / relay.ico / resources.qrc
+   └─ ui/                   # style.qss / relay.png
+tests/                      # 开发自测（vmic_selftest / k20_selftest）
+scripts/                    # build / package / package-single / 虚拟声卡清理脚本
+docs/screenshots/           # README 界面截图
+```
+
+- 跨模块引用统一从 `src/` 根写起（如 `#include "core/SettingsManager.h"`），CMake 为所有目标设置 `src/` 为 include 目录。
+- `src/resources/resources.qrc` 内仍以 `ui/style.qss`、`ui/relay.png` 引用资源，Qt 资源路径保持 `:/ui/...` 不变。
 
 ## 数据与日志
 

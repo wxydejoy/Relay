@@ -1,9 +1,9 @@
 #include "MainWindow.h"
-#include "AdminUtils.h"
-#include "K20Reporter.h"
+#include "network/AdminUtils.h"
+#include "k20/K20Reporter.h"
 #include "ProcessSelectorCard.h"
 #include "StatusPage.h"
-#include "VirtualMicPage.h"
+#include "mic/VirtualMicPage.h"
 #include <QApplication>
 #include <QCloseEvent>
 #include <QMessageBox>

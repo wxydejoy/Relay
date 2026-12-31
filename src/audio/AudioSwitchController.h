@@ -3,8 +3,8 @@
 
 #include <QObject>
 #include "AudioManager.h"
-#include "ProcessMonitor.h"
-#include "SettingsManager.h"
+#include "core/ProcessMonitor.h"
+#include "core/SettingsManager.h"
 
 enum class SwitchState {
     Idle,

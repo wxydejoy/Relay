@@ -7,8 +7,8 @@
 #include <QDebug>
 #include <QtGlobal>
 
-#include "AudioManager.h"
-#include "VirtualMicEngine.h"
+#include "audio/AudioManager.h"
+#include "mic/VirtualMicEngine.h"
 
 int main(int argc, char *argv[])
 {

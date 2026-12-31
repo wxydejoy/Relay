@@ -10,8 +10,8 @@
 
 #include "NetworkAdapterController.h"
 #include "AdminUtils.h"
-#include "ProcessMonitor.h"
-#include "SettingsManager.h"
+#include "core/ProcessMonitor.h"
+#include "core/SettingsManager.h"
 
 #include <QProcess>
 #include <QSettings>

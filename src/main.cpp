@@ -1,8 +1,8 @@
 #include <QApplication>
-#include "AdminUtils.h"
-#include "MainWindow.h"
-#include "TrayIcon.h"
-#include "SettingsManager.h"
+#include "network/AdminUtils.h"
+#include "app/MainWindow.h"
+#include "app/TrayIcon.h"
+#include "core/SettingsManager.h"
 #include <QStyleFactory>
 #include <QFile>
 #include <QIcon>

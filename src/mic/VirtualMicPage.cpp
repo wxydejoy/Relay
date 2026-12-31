@@ -1,6 +1,6 @@
 #include "VirtualMicPage.h"
 
-#include "AudioManager.h"
+#include "audio/AudioManager.h"
 #include "VirtualMicEngine.h"
 
 #include <QComboBox>

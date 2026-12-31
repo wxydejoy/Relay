@@ -6,12 +6,12 @@
 #include <QComboBox>
 #include <QPushButton>
 #include <QLineEdit>
-#include "AudioManager.h"
-#include "AudioSwitchController.h"
-#include "ProcessMonitor.h"
-#include "ShortcutManager.h"
-#include "SettingsManager.h"
-#include "NetworkAdapterController.h"
+#include "audio/AudioManager.h"
+#include "audio/AudioSwitchController.h"
+#include "core/ProcessMonitor.h"
+#include "core/ShortcutManager.h"
+#include "core/SettingsManager.h"
+#include "network/NetworkAdapterController.h"
 
 class VirtualMicPage;
 class ProcessSelectorCard;

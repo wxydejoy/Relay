@@ -1,6 +1,6 @@
 // 开发期自测：读取真实的 %APPDATA%\k20-desk\desk.json，向 K20 网关发送若干次
 // 心跳并打印状态变化，不弹界面、不参与发布打包。退出时不发 offline。
-#include "K20Reporter.h"
+#include "k20/K20Reporter.h"
 #include <QCoreApplication>
 #include <QTextStream>
 #include <QTimer>

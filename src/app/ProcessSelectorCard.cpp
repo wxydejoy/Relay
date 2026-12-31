@@ -1,5 +1,5 @@
 #include "ProcessSelectorCard.h"
-#include "SettingsManager.h"
+#include "core/SettingsManager.h"
 
 #include <QHBoxLayout>
 #include <QLabel>
